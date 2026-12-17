@@ -289,6 +289,10 @@ function renderPoetryList(rootId,entries,kind,mood) {
  poetryPageState[kind]=Math.min(poetryPageState[kind]||1,totalPages);
  const currentPage=poetryPageState[kind];
  const start=(currentPage-1)*perPage;
+ const info=document.createElement('p');
+ info.className='poetry-page-info';
+ info.textContent='कुल '+entries.length+' रचनाएँ · '+start+'–'+Math.min(start+perPage,entries.length)+' दिख रही हैं · पेज '+currentPage+'/'+totalPages;
+ root.appendChild(info);
  entries.slice(start,start+perPage).forEach((content,index)=>{
   const itemNumber=start+index+1;
   const card=document.createElement('button'); card.type='button'; card.className='result-card poetry-list-card';
@@ -304,16 +308,25 @@ function renderPoetryList(rootId,entries,kind,mood) {
   const addButton=(label,page,disabled,active=false)=>{
    const button=document.createElement('button'); button.type='button'; button.textContent=label;
    button.className='page-number'+(active?' active':''); button.disabled=disabled;
+   button.setAttribute('aria-current',active?'page':'false');
    button.addEventListener('click',()=>{poetryPageState[kind]=page;renderPoetryList(rootId,entries,kind,mood);root.scrollIntoView({behavior:'smooth',block:'start'});});
    nav.appendChild(button);
   };
-  addButton('← पिछला',currentPage-1,currentPage===1);
-  for(let page=1;page<=totalPages;page++) addButton(String(page),page,false,page===currentPage);
-  addButton('अगला →',currentPage+1,currentPage===totalPages);
+  addButton('«',1,currentPage===1);
+  addButton('‹ पिछला',currentPage-1,currentPage===1);
+  const pages=new Set([1,totalPages,currentPage-1,currentPage,currentPage+1]);
+  const visible=[...pages].filter(p=>p>=1&&p<=totalPages).sort((a,b)=>a-b);
+  let previous=0;
+  visible.forEach(page=>{
+   if(previous&&page-previous>1){const dots=document.createElement('span');dots.className='page-ellipsis';dots.textContent='…';nav.appendChild(dots);}
+   addButton(String(page),page,false,page===currentPage);
+   previous=page;
+  });
+  addButton('अगला ›',currentPage+1,currentPage===totalPages);
+  addButton('»',totalPages,currentPage===totalPages);
   root.appendChild(nav);
  }
-}
-function showDailyShayari() {
+}\nfunction showDailyShayari() {
  const today=new Date();
  $('#dailyShayariDate').textContent='आज की तारीख: '+today.toLocaleDateString('hi-IN',{day:'numeric',month:'long',year:'numeric'});
  const shayariSource=shayariSets[selectedShayariMood]||shayariSets.Love;
