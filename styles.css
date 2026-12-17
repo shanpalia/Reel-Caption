@@ -96,3 +96,8 @@ body.dark .brand-copy>strong{color:#edf0ff}
 .poetry-type-tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);margin:16px 0 18px;padding-bottom:10px}
 .poetry-type-tab{border:1px solid var(--line);background:var(--panel,#fff);color:var(--text);border-radius:9px;padding:10px 22px;font-weight:700;cursor:pointer}
 .poetry-type-tab.active{background:#eee9ff;border-color:#8b70e8;color:#5636b5}
+
+/* Ghazal stanza layout: clear pauses and a highlighted closing stanza */
+.poetry-stanza{white-space:pre-wrap;margin:0 0 24px}
+.poetry-stanza:last-child{margin-bottom:0}
+.poetry-stanza-final{font-weight:800;color:var(--text)}
