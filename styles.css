@@ -77,3 +77,8 @@ body.dark .brand-copy>strong{color:#edf0ff}
 .poem-open{width:100%;text-align:left;border:0;background:transparent;color:var(--text);font-weight:700;padding:3px 0;cursor:pointer}
 .daily-poem p{white-space:pre-wrap;line-height:1.9;margin:12px 0}
 .poem-copy{border:1px solid var(--line);background:white;border-radius:7px;padding:7px 13px;font-size:11px;cursor:pointer}
+
+.poetry-section{margin-bottom:18px}
+.poetry-section .mood-tabs{margin:14px 0}
+.daily-poem .poem-open{font-size:13px;padding:8px 2px}
+.daily-poem p{font-size:14px;line-height:2.05;white-space:pre-wrap}
