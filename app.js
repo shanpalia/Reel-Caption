@@ -326,7 +326,8 @@ function renderPoetryList(rootId,entries,kind,mood) {
   addButton('»',totalPages,currentPage===totalPages);
   root.appendChild(nav);
  }
-}\nfunction showDailyShayari() {
+}
+function showDailyShayari() {
  const today=new Date();
  $('#dailyShayariDate').textContent='आज की तारीख: '+today.toLocaleDateString('hi-IN',{day:'numeric',month:'long',year:'numeric'});
  const shayariSource=shayariSets[selectedShayariMood]||shayariSets.Love;
