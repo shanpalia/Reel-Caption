@@ -107,3 +107,6 @@ body.dark .brand-copy>strong{color:#edf0ff}
 .poetry-pagination .page-number{min-width:38px;height:38px;padding:0 11px;border:1px solid var(--line);border-radius:9px;background:var(--panel,#fff);color:var(--text);font-size:12px;font-weight:700;cursor:pointer}
 .poetry-pagination .page-number.active{background:#7654e8;border-color:#7654e8;color:#fff}
 .poetry-pagination .page-number:disabled{opacity:.4;cursor:not-allowed}
+
+.poetry-page-info{font-size:11px;color:var(--muted);margin:14px 2px}
+.poetry-pagination .page-ellipsis{padding:0 3px;color:var(--muted);font-size:14px}
