@@ -51,3 +51,10 @@ body.dark .brand-mark{color:white}
 body.dark .nav-item:hover,body.dark .nav-item.active{background:#30264f;color:#d7ccff}
 body.dark .mini-pro{background:#28233d;border-color:#3d355c}
 @media(max-width:760px){.brand-copy small{letter-spacing:1px}}
+
+/* Brand hierarchy: publisher above product name */
+.brand-copy{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.brand-copy .brand-byline{font-size:8px;letter-spacing:1.25px;color:#19a6b8;font-weight:800;margin:0}
+.brand-copy>strong{font-size:15px;letter-spacing:-.55px;color:#20243a;line-height:1.15}
+.brand-copy .brand-product{font-size:8px;letter-spacing:2px;color:#7654e8;font-weight:800;margin:1px 0 0}
+body.dark .brand-copy>strong{color:#edf0ff}
