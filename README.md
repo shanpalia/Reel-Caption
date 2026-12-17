@@ -1,11 +1,18 @@
 # Reel Caption Studio
 
+**A PaliaAPK HUB product**  
 **By PaliaAPK HUB · Developer by ShanPalia**
 
-A responsive creator studio website for captions, shayari, hashtags, descriptions and saved ideas.
+Reel Caption Studio is a creator workspace for captions, shayari, hashtags, descriptions and saved ideas.
+
+## Brand identity
+- Parent brand: PaliaAPK HUB
+- Product: Reel Caption Studio
+- Developer credit: ShanPalia
+- Visual identity: clean white canvas with violet and cyan brand accents
 
 ## Current website features
-- Responsive desktop and mobile UI (white + mint theme)
+- Responsive desktop and mobile UI
 - Offline template-based caption, shayari, hashtag and description tools
 - Local saved collection using browser storage
 - PWA manifest and basic service-worker caching
@@ -18,10 +25,9 @@ Open `index.html` in a browser, or serve this directory with any static web serv
 1. Open repository Settings → Pages.
 2. Select Deploy from a branch.
 3. Select `main` and `/(root)`, then Save.
-4. The website will be published at the repository's GitHub Pages URL.
 
 ## Online AI (next phase)
-The Online AI switch is intentionally a placeholder until a secure backend is connected. Do not place provider API keys in browser JavaScript. The next phase will add a FastAPI proxy with rate limits and provider configuration.
+The Online AI switch is a placeholder until a secure backend is connected. Never place provider API keys in browser JavaScript. The next phase will add a secure backend proxy with rate limits and provider configuration.
 
 ## Android (later phase)
-The website is being developed first. The Android application will be implemented in Flutter and built from this GitHub repository using Codemagic after the website is reviewed.
+The Android application will be implemented in Flutter and built from this GitHub repository using Codemagic after the website is reviewed.
