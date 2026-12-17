@@ -68,3 +68,12 @@ body.dark .brand-copy>strong{color:#edf0ff}
 
 /* Brand lockup without the Studio suffix */
 .brand-copy .brand-product{display:none}
+
+/* Daily shayari category tabs and click-to-open poetry */
+.mood-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.mood-tab{border:1px solid var(--line);background:var(--panel,#fff);color:var(--text);border-radius:999px;padding:8px 14px;font-size:12px;cursor:pointer}
+.mood-tab.active{background:#eee9ff;border-color:#8b70e8;color:#5636b5;font-weight:700}
+.daily-hint{font-size:12px;color:var(--muted);margin:8px 0}
+.poem-open{width:100%;text-align:left;border:0;background:transparent;color:var(--text);font-weight:700;padding:3px 0;cursor:pointer}
+.daily-poem p{white-space:pre-wrap;line-height:1.9;margin:12px 0}
+.poem-copy{border:1px solid var(--line);background:white;border-radius:7px;padding:7px 13px;font-size:11px;cursor:pointer}
