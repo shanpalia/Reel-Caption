@@ -1,0 +1,146 @@
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => [...document.querySelectorAll(s)];
+const toast = (message) => { const el = $('#toast'); el.textContent = message; el.classList.add('show'); clearTimeout(window.toastTimer); window.toastTimer = setTimeout(() => el.classList.remove('show'), 2200); };
+let mode = 'offline';
+let saved = JSON.parse(localStorage.getItem('rcs_saved') || '[]');
+let moodFromHome = '';
+
+function navigate(view) {
+  $$('.page').forEach(p => p.classList.toggle('active', p.id === 'view-' + view));
+  $$('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+  $('#crumb').textContent = ({home:'Overview',caption:'Caption Studio',shayari:'Shayari Studio',hashtags:'Hashtag Studio',description:'Description Maker',saved:'My Collection'})[view] || 'Overview';
+  $('.sidebar').classList.remove('open');
+  if (view === 'saved') renderSaved();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$$('[data-view]').forEach(b => b.addEventListener('click', () => navigate(b.dataset.view)));
+$$('[data-go]').forEach(b => b.addEventListener('click', () => navigate(b.dataset.go)));
+$('#menuToggle').addEventListener('click', () => $('.sidebar').classList.toggle('open'));
+$('#themeToggle').addEventListener('click', () => { document.body.classList.toggle('dark'); localStorage.setItem('rcs_dark', document.body.classList.contains('dark') ? '1' : '0'); });
+if (localStorage.getItem('rcs_dark') === '1') document.body.classList.add('dark');
+$$('[data-mode]').forEach(b => b.addEventListener('click', () => {
+  mode = b.dataset.mode; $$('[data-mode]').forEach(x => x.classList.toggle('selected', x === b));
+  $('#onlineNote').textContent = mode === 'online' ? 'Online AI is not configured yet. Add a secure backend endpoint to enable it. Your API key must never be placed in this website.' : 'Offline creator engine is ready now. No account or API key required.';
+}));
+$$('[data-mood]').forEach(b => b.addEventListener('click', () => { moodFromHome = b.dataset.mood; $('#captionMood').value = moodFromHome === 'Emotional' ? 'Emotional' : moodFromHome; $('#captionTopic').focus(); navigate('caption'); }));
+
+const templates = {
+  Attitude: [
+    t => `I don't need to prove a point — my journey speaks for itself. ${t ? 'This is my kind of moment.' : 'Quiet confidence, always.'}`,
+    t => `Not here to fit in. Here to leave a mark. ${t || 'My vibe, my rules.'}`,
+    t => `The energy is different when you know your worth. ✨`
+  ],
+  Romantic: [t => `Some moments feel like a favourite song on repeat. ❤️ ${t}`, t => `A little magic, a lot of feeling — that's the whole story. ✨`, t => `In a world full of noise, some feelings speak softly. 🤍`],
+  Emotional: [t => `Some stories stay with us long after the moment has passed. ${t}`, t => `Not every feeling needs a name. Some just need a little space. 🌙`, t => `A quiet heart can carry the loudest stories. 🤍`],
+  Motivation: [t => `One step at a time. The version you dream of is built today. ✨`, t => `Keep showing up. Your progress is worth more than perfection. 💚`, t => `Small moves. Clear purpose. Unstoppable growth.`],
+  Funny: [t => `Plot twist: I was just here for the memories. 😂 ${t}`, t => `POV: The plan was simple. The result had other ideas. 😅`],
+  Travel: [t => `Collecting moments, not just miles. 🌍 ${t}`, t => `A new view, a fresh perspective, and a little more wonder.`],
+  Friendship: [t => `Good people make ordinary moments unforgettable. 🤝 ${t}`, t => `Same madness, new memories. 💚`]
+};
+function langAdjust(text, lang) {
+  if (lang === 'Hindi') return text.replace('Some moments feel like a favourite song on repeat. ❤️','कुछ पल पसंदीदा धुन की तरह दिल में ठहर जाते हैं। ❤️').replace('One step at a time. The version you dream of is built today. ✨','एक-एक कदम से ही मंज़िल बनती है। आज की मेहनत कल की पहचान है। ✨').replace('Not here to fit in. Here to leave a mark.','भीड़ में शामिल होने नहीं, अपनी पहचान बनाने आए हैं।').replace('Quiet confidence, always.','खामोशी भी अपना अंदाज़ रखती है।');
+  if (lang === 'Urdu') return 'ہر لمحہ اپنی ایک کہانی رکھتا ہے۔ ✨\n\n' + text;
+  if (lang === 'English') return text;
+  return text;
+}
+function renderCards(container, items, type) {
+  container.className = '';
+  container.innerHTML = '';
+  items.forEach((item, i) => {
+    const card = document.createElement('div'); card.className = 'result-card';
+    if (type === 'hashtags') {
+      const wrap = document.createElement('div'); wrap.className = 'hashtags-output'; item.split(' ').forEach(tag => { const s = document.createElement('span'); s.textContent = tag; wrap.appendChild(s); }); card.appendChild(wrap);
+    } else { const p = document.createElement('p'); p.textContent = item; card.appendChild(p); }
+    const actions = document.createElement('div'); actions.className = 'result-actions';
+    const copy = document.createElement('button'); copy.textContent = 'Copy'; copy.addEventListener('click', () => copyText(item));
+    const save = document.createElement('button'); save.textContent = '♡ Save'; save.addEventListener('click', () => saveItem(item, type));
+    actions.append(copy, save); card.appendChild(actions); container.appendChild(card);
+  });
+}
+async function copyText(text) { try { await navigator.clipboard.writeText(text); toast('Copied to clipboard'); } catch { toast('Copy is unavailable in this browser'); } }
+function saveItem(content, type) { saved.unshift({content,type,date:new Date().toISOString()}); saved = saved.slice(0,100); localStorage.setItem('rcs_saved', JSON.stringify(saved)); toast('Saved to your collection'); }
+function makeCaptions() {
+  const topic = $('#captionTopic').value.trim(); if (!topic) return toast('Please describe your reel first');
+  if (mode === 'online') { toast('Online AI needs a secure backend connection'); return; }
+  const mood = $('#captionMood').value, lang = $('#captionLang').value;
+  const source = templates[mood] || templates.Attitude;
+  const items = source.map(fn => langAdjust(fn(topic), lang));
+  renderCards($('#captionResults'), items, 'caption'); $('#captionCount').textContent = items.length + ' ideas';
+}
+$('#generateCaption').addEventListener('click', makeCaptions);
+
+const shayariSets = {
+  Love: [
+    ['तेरे होने से लम्हों को आवाज़ मिलती है,','खामोश दिनों को भी एक नई परवाज़ मिलती है।'],
+    ['किसी नाम से नहीं, एहसास से पहचान है तेरी,','मेरी हर सुकून भरी शाम में जगह है तेरी।'],
+    ['मुलाक़ातों का मौसम हो ज़रूरी तो नहीं,','दिल में रहना भी किसी रिश्ते से कम नहीं।']
+  ],
+  Sad: [
+    ['कुछ बातें लफ़्ज़ों तक आकर लौट जाती हैं,','कुछ यादें बिना दस्तक दिल में उतर जाती हैं।'],
+    ['हमने ख़ामोशी को भी हुनर बना लिया,','जो समझ न सके, उनसे फ़ासला बना लिया।'],
+    ['रात ने पूछा, आज इतना चुप क्यों है दिल,','हमने कहा, कुछ जवाब वक़्त पर छोड़ दिए हैं।']
+  ],
+  Attitude: [
+    ['अपनी राहों का नक़्शा ख़ुद बनाते हैं,','हम हवा के रुख़ से मंज़िल नहीं बदलते हैं।'],
+    ['मेरी पहचान किसी शोर की मोहताज नहीं,','जो असली हो, उसे दिखावे की दरकार नहीं।'],
+    ['झुकना आता है अदब के लिए हमें,','मिटना मंज़ूर नहीं किसी के वहम के लिए।']
+  ],
+  Life: [
+    ['हर मोड़ ने कुछ नया सिखाया है मुझे,','गिरकर भी रास्तों ने उठाया है मुझे।'],
+    ['सफ़र की धूप से घबराना कैसा,','यही तो रंग जीवन में भरती है।'],
+    ['कुछ पन्ने अधूरे रहें तो अच्छा है,','हर कहानी का पूरा होना ज़रूरी नहीं।']
+  ],
+  Friendship: [
+    ['कुछ रिश्ते रोज़ बातों से नहीं चलते,','बस साथ होने के यक़ीन से पलते हैं।'],
+    ['हँसी की वजहें बदलती रहती हैं,','सच्चे दोस्त यादों में वहीं रहते हैं।']
+  ],
+  Motivation: [
+    ['रास्ता कठिन है तो क़दम और मज़बूत रख,','मंज़िल से पहले अपने इरादे बुलंद रख।'],
+    ['वक़्त की धूल से सपने धुँधले न होने देना,','हर सुबह ख़ुद को फिर से चुनना।']
+  ]
+};
+function generateShayari() {
+  const topic = $('#shayariTopic').value.trim(); if (!topic) return toast('Please share the feeling or moment');
+  const mood = $('#shayariMood').value, lang = $('#shayariLang').value;
+  let rows = shayariSets[mood] || shayariSets.Love;
+  let items = rows.map((pair, i) => {
+    const intro = lang === 'English' ? ['Some feelings bloom beyond words,','Even silence keeps a memory,','The heart remembers in its own time,'][i] : '';
+    return (intro ? intro + '\n' : '') + pair.join('\n') + (i === 0 ? '\n\n' + topic : '');
+  });
+  if (lang === 'Hinglish') items = items.map(t => t + '\n— dil se');
+  if (lang === 'Urdu') items = items.map(t => 'ہر احساس کی اپنی زبان ہوتی ہے۔\n' + t);
+  renderCards($('#shayariResults'), items, 'shayari');
+}
+$('#generateShayari').addEventListener('click', generateShayari);
+
+function makeHashtags() {
+  const topic = $('#hashtagTopic').value.trim(); if (!topic) return toast('Describe your post to get hashtags');
+  const words = topic.toLowerCase().match(/[a-z0-9]+/g) || [];
+  const clean = [...new Set(words.filter(w => w.length > 2).map(w => '#' + w.replace(/[^a-z0-9]/g,'')))];
+  const platform = $('#hashtagPlatform').value;
+  const base = ['#reels','#reelsinstagram','#contentcreator','#creatorcommunity','#creativecontent','#reelitfeelit','#instagood','#videooftheday','#newpost','#explorepage'];
+  const platformTags = platform === 'Facebook' ? ['#facebookreels','#facebookcreator','#meta'] : platform === 'YouTube Shorts' ? ['#shorts','#youtubeshorts','#shortvideo'] : ['#instagramreels','#instagramcreator','#reelkarofeelkaro'];
+  const count = Number($('#hashtagCountSelect').value);
+  const tags = [...clean,...platformTags,...base].filter((v,i,a)=>a.indexOf(v)===i).slice(0,count);
+  renderCards($('#hashtagResults'), [tags.join(' ')], 'hashtags');
+}
+$('#generateHashtags').addEventListener('click', makeHashtags);
+
+function makeDescription() {
+  const topic = $('#descriptionTopic').value.trim(); if (!topic) return toast('Describe your reel first');
+  const tone = $('#descriptionTone').value, lang = $('#descriptionLang').value;
+  let text = tone === 'Emotional' ? `${topic}\n\nSome moments stay with us, quietly becoming part of who we are. If this spoke to you, leave a 🤍.\n\nWhat did this make you feel?` : tone === 'Funny' ? `${topic}\n\nLife is better when we don't take every moment too seriously. 😂\n\nTag someone who gets it!` : tone === 'Professional' ? `${topic}\n\nA little glimpse into this moment. Follow for more original content and creative stories.\n\nShare your thoughts below.` : tone === 'Inspirational' ? `${topic}\n\nKeep creating, keep growing, and trust the work you put in. ✨\n\nSave this as a reminder.` : `${topic}\n\nEvery reel has a story. Here's a little piece of mine. ✨\n\nWhat part was your favourite? Let me know below!\n\nFollow for more.`;
+  if (lang === 'Hindi') text = `${topic}\n\nहर पल की अपनी एक कहानी होती है। इस एहसास से जुड़े हों तो अपनी बात ज़रूर कहें। 🤍\n\nआपको यह कैसा लगा? कमेंट में बताइए।`;
+  if (lang === 'English') text = `${topic}\n\nA small moment, a story worth sharing. ✨\n\nTell me what you think in the comments.`;
+  renderCards($('#descriptionResults'), [text], 'description');
+}
+$('#generateDescription').addEventListener('click', makeDescription);
+
+function renderSaved() {
+  const root = $('#savedResults'); root.innerHTML = '';
+  if (!saved.length) { root.className='results-empty'; root.innerHTML='<div class="empty-icon">♡</div><strong>Nothing saved yet</strong><p>Save a caption or shayari and it will appear here.</p>'; return; }
+  root.className='';
+  saved.forEach((item,index)=>{ const row=document.createElement('div');row.className='saved-item';const p=document.createElement('p');p.textContent=item.content;const meta=document.createElement('small');meta.textContent=(item.type||'creation')+' · '+new Date(item.date).toLocaleDateString();const del=document.createElement('button');del.textContent='Remove';del.addEventListener('click',()=>{saved.splice(index,1);localStorage.setItem('rcs_saved',JSON.stringify(saved));renderSaved()});row.append(meta,p,del);root.appendChild(row);});
+}
+$('#clearSaved').addEventListener('click',()=>{saved=[];localStorage.setItem('rcs_saved','[]');renderSaved();toast('Collection cleared');});
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
