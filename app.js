@@ -154,17 +154,60 @@ function generateShayari() {
 }
 $('#generateShayari').addEventListener('click', generateShayari);
 
-function showDailyShayari() {
- const today = new Date();
- const dateLabel = today.toLocaleDateString('hi-IN',{day:'numeric',month:'long',year:'numeric'});
- const daySeed = Number(today.toISOString().slice(0,10).replace(/-/g,''));
- const allPairs = Object.values(shayariSets).flat();
- const shuffled = [...allPairs].map((pair,i)=>({pair,rank:Math.abs(Math.sin(daySeed*(i+1))*100000)})).sort((a,b)=>a.rank-b.rank);
- const daily = shuffled.slice(0,20).map(x=>x.pair.join('\n'));
- $('#dailyShayariDate').textContent = 'आज की तारीख: ' + dateLabel;
- renderCards($('#dailyShayariResults'), daily, 'shayari');
+
+let dailyMood = 'Love';
+let dailyFormat = 'Shayari';
+function shayariLines(pair, extra) {
+ return pair[0]+'\n'+pair[1]+'\n'+extra[0]+'\n'+extra[1];
 }
+const extraLines = {
+ Love:['तेरे ख़याल से रोशन मेरी हर रात रहे,','मेरे लफ़्ज़ों में बस तेरे एहसास की बात रहे।'],
+ Sad:['टूटे हुए ख़्वाबों की आवाज़ कौन सुने,','भीड़ में तन्हा दिल का राज़ कौन सुने।'],
+ Attitude:['हम अपने ज़मीर का सौदा नहीं करते,','हर चमकती चीज़ के आगे सजदा नहीं करते।'],
+ Life:['गिरकर संभलना ही सफ़र की रवायत है,','हर नई सुबह में जीने की इनायत है।'],
+ Friendship:['वक़्त बदले मगर अपनापन कम न हो,','दोस्ती का ये रिश्ता कभी ख़त्म न हो।'],
+ Motivation:['इरादों की लौ को कभी कम न होने देना,','मुश्किलों को अपनी राह का ग़म न होने देना।']
+};
+function makeFullPoem(pair, mood) {
+ const extras = extraLines[mood] || extraLines.Love;
+ return shayariLines(pair, extras);
+}
+function renderDailyTabs() {
+ const root=$('#dailyMoodTabs'); root.innerHTML='';
+ Object.keys(shayariSets).forEach(mood=>{
+  const b=document.createElement('button'); b.className='mood-tab'+(dailyMood===mood?' active':''); b.textContent=mood;
+  b.addEventListener('click',()=>{dailyMood=mood;renderDailyTabs();showDailyShayari();});
+  root.appendChild(b);
+ });
+ const formatRoot=$('#dailyFormatTabs'); formatRoot.innerHTML='';
+ ['Shayari','Ghazal'].forEach(format=>{
+  const b=document.createElement('button'); b.className='mood-tab'+(dailyFormat===format?' active':''); b.textContent=format;
+  b.addEventListener('click',()=>{dailyFormat=format;renderDailyTabs();showDailyShayari();});
+  formatRoot.appendChild(b);
+ });
+}
+function showDailyShayari() {
+ const today=new Date(), dateLabel=today.toLocaleDateString('hi-IN',{day:'numeric',month:'long',year:'numeric'});
+ const daySeed=Number(today.toISOString().slice(0,10).replace(/-/g,''));
+ const source=shayariSets[dailyMood]||shayariSets.Love;
+ const ordered=[...source].map((pair,i)=>({pair,rank:Math.abs(Math.sin(daySeed*(i+1))*100000)})).sort((a,b)=>a.rank-b.rank);
+ const root=$('#dailyShayariResults'); root.className=''; root.innerHTML='';
+ $('#dailyShayariDate').textContent='आज की तारीख: '+dateLabel;
+ const entries=dailyFormat==='Ghazal'
+  ? [ordered.map(x=>makeFullPoem(x.pair,dailyMood)).join('\n\n')]
+  : ordered.map((x,i)=>makeFullPoem(x.pair,dailyMood));
+ entries.forEach((content,index)=>{
+  const card=document.createElement('div'); card.className='result-card daily-poem';
+  const heading=document.createElement('button'); heading.className='poem-open'; heading.textContent=(dailyFormat==='Ghazal'?'आज की ग़ज़ल':'शायरी '+(index+1))+'  ·  '+dailyMood;
+  const body=document.createElement('p'); body.textContent=content; body.hidden=true;
+  const copy=document.createElement('button'); copy.className='poem-copy'; copy.textContent='Copy'; copy.hidden=true; copy.addEventListener('click',()=>copyText(content));
+  heading.addEventListener('click',()=>{body.hidden=!body.hidden;copy.hidden=!copy.hidden;});
+  card.append(heading,body,copy); root.appendChild(card);
+ });
+}
+renderDailyTabs();
 showDailyShayari();
+
 
 
 function makeHashtags() {
