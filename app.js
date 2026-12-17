@@ -2,7 +2,8 @@ const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 const toast = (message) => { const el = $('#toast'); el.textContent = message; el.classList.add('show'); clearTimeout(window.toastTimer); window.toastTimer = setTimeout(() => el.classList.remove('show'), 2200); };
 let mode = 'offline';
-let saved = JSON.parse(localStorage.getItem('rcs_saved') || '[]');
+let saved = [];
+try { const stored = JSON.parse(localStorage.getItem('rcs_saved') || '[]'); saved = Array.isArray(stored) ? stored.filter(x => x && typeof x.content === 'string') : []; } catch { saved = []; }
 let moodFromHome = '';
 
 function navigate(view) {
@@ -57,8 +58,18 @@ function renderCards(container, items, type) {
     actions.append(copy, save); card.appendChild(actions); container.appendChild(card);
   });
 }
-async function copyText(text) { try { await navigator.clipboard.writeText(text); toast('Copied to clipboard'); } catch { toast('Copy is unavailable in this browser'); } }
-function saveItem(content, type) { saved.unshift({content,type,date:new Date().toISOString()}); saved = saved.slice(0,100); localStorage.setItem('rcs_saved', JSON.stringify(saved)); toast('Saved to your collection'); }
+async function copyText(text) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(text);
+    else {
+      const field = document.createElement('textarea'); field.value = text; field.setAttribute('readonly', '');
+      field.style.position = 'fixed'; field.style.opacity = '0'; document.body.appendChild(field); field.select();
+      const copied = document.execCommand('copy'); field.remove(); if (!copied) throw new Error('Copy failed');
+    }
+    toast('Copied to clipboard');
+  } catch { toast('Copy नहीं हो पाया — text select करके copy करें'); }
+}
+function saveItem(content, type) { saved.unshift({content,type,date:new Date().toISOString()}); saved = saved.slice(0,100); try { localStorage.setItem('rcs_saved', JSON.stringify(saved)); toast('Collection में save हो गया'); } catch { toast('Browser storage भर गया है'); } }
 function makeCaptions() {
   const topic = $('#captionTopic').value.trim(); if (!topic) return toast('Please describe your reel first');
   if (mode === 'online') { toast('Online AI needs a secure backend connection'); return; }
