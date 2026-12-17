@@ -65,3 +65,6 @@ body.dark .brand-copy>strong{color:#edf0ff}
 .brand-copy .brand-byline{font-size:9px;letter-spacing:.15px;text-transform:lowercase;color:#19a6b8;font-weight:700;margin:0}
 .brand-copy .brand-product{font-size:8px;letter-spacing:2px;color:#7654e8;font-weight:800;margin:1px 0 0}
 body.dark .brand-copy>strong{color:#edf0ff}
+
+/* Brand lockup without the Studio suffix */
+.brand-copy .brand-product{display:none}
