@@ -21,7 +21,8 @@
       <nav class="side-nav" aria-label="Main navigation">
         <button class="nav-item active" data-view="home"><span>⌂</span> Overview</button>
         <button class="nav-item" data-view="caption"><span>✎</span> Caption Studio</button>
-        <button class="nav-item" data-view="shayari"><span>❝</span> Shayari Studio</button>
+        <button class="nav-item" data-view="shayari"><span>❝</span> Shayari</button>
+        <button class="nav-item" data-view="ghazal"><span>✧</span> Ghazal</button>
         <button class="nav-item" data-view="hashtags"><span>#</span> Hashtag Studio</button>
         <button class="nav-item" data-view="description"><span>▤</span> Description Maker</button>
         <button class="nav-item" data-view="saved"><span>♡</span> My Collection</button>
@@ -67,9 +68,9 @@
         <div class="page-heading"><div class="eyebrow">WORDS WITH FEELING</div><h1>Shayari <span>Studio</span></h1><p>Create expressive poetry for the moments that matter.</p></div>
         <div id="poetryLibrary">
           <p id="dailyShayariDate" class="daily-hint">आज की तारीख</p>
-          <div id="poetryTypeTabs" class="poetry-type-tabs"><button type="button" class="poetry-type-tab active" data-poetry-type="Shayari">शायरी</button><button type="button" class="poetry-type-tab" data-poetry-type="Ghazal">ग़ज़ल</button></div>
+          
           <div id="shayariTabPanel" class="panel poetry-section"><div class="panel-heading"><div><div class="eyebrow">SHAYARI COLLECTION</div><h3>शायरी</h3><p>अपनी पसंद की कैटेगरी चुनें।</p></div></div><div id="dailyShayariTabs" class="mood-tabs"></div><p class="daily-hint">किसी शायरी पर क्लिक करें।</p><div id="dailyShayariResults"></div></div>
-          <div id="ghazalTabPanel" class="panel poetry-section" hidden><div class="panel-heading"><div><div class="eyebrow">GHAZAL COLLECTION</div><h3>ग़ज़ल</h3><p>ग़ज़ल की कैटेगरी अलग से चुनें।</p></div></div><div id="dailyGhazalTabs" class="mood-tabs"></div><p class="daily-hint">किसी ग़ज़ल पर क्लिक करें।</p><div id="dailyGhazalResults"></div></div>
+
         </div>
         <div id="poetryDetail" class="panel poetry-detail" hidden>
           <button id="poetryBack" class="text-button">← वापस सूची में</button>
@@ -79,6 +80,12 @@
           <button id="poetryDetailCopy" class="primary-button">Copy</button>
         </div>
       </section>
+      <section class="page" id="view-ghazal">
+        <div class="page-heading"><div class="eyebrow">WORDS WITH FEELING</div><h1>Ghazal <span>Studio</span></h1><p>Explore ghazals by category.</p></div>
+        <div id="poetryLibraryGhazal"><p class="daily-hint" id="dailyGhazalDate">आज की तारीख</p><div class="panel poetry-section"><div class="panel-heading"><div><div class="eyebrow">GHAZAL COLLECTION</div><h3>ग़ज़ल</h3><p>अपनी पसंद की कैटेगरी चुनें।</p></div></div><div id="dailyGhazalTabs" class="mood-tabs"></div><p class="daily-hint">किसी ग़ज़ल पर क्लिक करें।</p><div id="dailyGhazalResults"></div></div></div>
+        <div id="poetryDetailGhazal" class="panel poetry-detail" hidden><button id="poetryBackGhazal" class="text-button">← वापस सूची में</button><div class="eyebrow" id="poetryDetailTypeGhazal">COMPLETE GHAZAL</div><h2 id="poetryDetailTitleGhazal">ग़ज़ल</h2><p id="poetryDetailContentGhazal"></p><button id="poetryDetailCopyGhazal" class="primary-button">Copy</button></div>
+      </section>
+
 
       <section class="page" id="view-hashtags">
         <div class="page-heading"><div class="eyebrow">HELP THE RIGHT PEOPLE FIND YOU</div><h1>Hashtag <span>Studio</span></h1><p>Build focused hashtag sets around your content.</p></div>
