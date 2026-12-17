@@ -167,49 +167,54 @@ const extraLines = {
  Friendship:['वक़्त बदले मगर अपनापन कम न हो,','दोस्ती का ये रिश्ता कभी ख़त्म न हो।'],
  Motivation:['इरादों की लौ को कभी कम न होने देना,','मुश्किलों को अपनी राह का ग़म न होने देना।']
 };
+
 let selectedShayariMood='Love', selectedGhazalMood='Love';
 function fullFourLine(pair,mood) {
  const extra=extraLines[mood]||extraLines.Love;
  return [pair[0],pair[1],extra[0],extra[1]].join('\n');
 }
-function buildCategoryTabs(rootId, categories, selected, onSelect) {
+function buildCategoryTabs(rootId,categories,selected,onSelect) {
  const root=$(rootId); root.innerHTML='';
  categories.forEach(category=>{
-  const button=document.createElement('button');
-  button.className='mood-tab'+(selected===category?' active':'');
-  button.textContent=category;
-  button.addEventListener('click',()=>onSelect(category));
-  root.appendChild(button);
+  const button=document.createElement('button'); button.className='mood-tab'+(selected===category?' active':''); button.textContent=category;
+  button.addEventListener('click',()=>onSelect(category)); root.appendChild(button);
  });
 }
-function renderExpandableList(rootId, entries, kind, mood) {
+function openPoetryDetail(title,content,kind) {
+ $('#poetryLibrary').hidden=true; $('#poetryDetail').hidden=false;
+ $('#poetryDetailTitle').textContent=title;
+ $('#poetryDetailType').textContent=kind==='Ghazal'?'COMPLETE GHAZAL':'COMPLETE SHAYARI';
+ $('#poetryDetailContent').textContent=content;
+ $('#poetryDetailCopy').onclick=()=>copyText(content);
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderPoetryList(rootId,entries,kind,mood) {
  const root=$(rootId); root.className=''; root.innerHTML='';
  entries.forEach((content,index)=>{
-  const card=document.createElement('div'); card.className='result-card daily-poem';
-  const heading=document.createElement('button'); heading.className='poem-open';
-  heading.textContent=(kind==='Ghazal'?'ग़ज़ल':'शायरी')+' '+(index+1)+' · '+mood+'  ▾';
-  const body=document.createElement('p'); body.textContent=content; body.hidden=true;
-  const copy=document.createElement('button'); copy.className='poem-copy'; copy.textContent='Copy'; copy.hidden=true;
-  copy.addEventListener('click',()=>copyText(content));
-  heading.addEventListener('click',()=>{body.hidden=!body.hidden;copy.hidden=!copy.hidden;heading.textContent=(kind==='Ghazal'?'ग़ज़ल':'शायरी')+' '+(index+1)+' · '+mood+(body.hidden?'  ▾':'  ▴');});
-  card.append(heading,body,copy); root.appendChild(card);
+  const card=document.createElement('button'); card.type='button'; card.className='result-card poetry-list-card';
+  const title=document.createElement('strong'); title.textContent=(kind==='Ghazal'?'ग़ज़ल':'शायरी')+' '+(index+1);
+  const preview=document.createElement('span'); preview.textContent=content.split('\n').slice(0,2).join(' / ');
+  const hint=document.createElement('small'); hint.textContent=mood+' · पूरी रचना पढ़ने के लिए क्लिक करें';
+  card.append(title,preview,hint);
+  card.addEventListener('click',()=>openPoetryDetail(title.textContent+' · '+mood,content,kind));
+  root.appendChild(card);
  });
 }
 function showDailyShayari() {
  const today=new Date();
  $('#dailyShayariDate').textContent='आज की तारीख: '+today.toLocaleDateString('hi-IN',{day:'numeric',month:'long',year:'numeric'});
  const shayariSource=shayariSets[selectedShayariMood]||shayariSets.Love;
- const shayariEntries=shayariSource.map(pair=>fullFourLine(pair,selectedShayariMood));
- renderExpandableList('#dailyShayariResults',shayariEntries,'Shayari',selectedShayariMood);
+ renderPoetryList('#dailyShayariResults',shayariSource.map(pair=>fullFourLine(pair,selectedShayariMood)),'Shayari',selectedShayariMood);
  const ghazalMood=ghazalCategories[selectedGhazalMood]||'Love';
  const ghazalSource=shayariSets[ghazalMood]||shayariSets.Love;
- const ghazalEntry=ghazalSource.map((pair,i)=>fullFourLine(pair,ghazalMood)).join('\n\n');
- renderExpandableList('#dailyGhazalResults',[ghazalEntry],'Ghazal',selectedGhazalMood);
+ const ghazalEntries=ghazalSource.map(pair=>fullFourLine(pair,ghazalMood)+'\n\n'+fullFourLine(pair,ghazalMood));
+ renderPoetryList('#dailyGhazalResults',ghazalEntries,'Ghazal',selectedGhazalMood);
 }
 function renderPoetryCategoryTabs() {
- buildCategoryTabs('#dailyShayariTabs',Object.keys(shayariSets),selectedShayariMood,(mood)=>{selectedShayariMood=mood;renderPoetryCategoryTabs();showDailyShayari();});
- buildCategoryTabs('#dailyGhazalTabs',Object.keys(ghazalCategories),selectedGhazalMood,(mood)=>{selectedGhazalMood=mood;renderPoetryCategoryTabs();showDailyShayari();});
+ buildCategoryTabs('#dailyShayariTabs',Object.keys(shayariSets),selectedShayariMood,mood=>{selectedShayariMood=mood;renderPoetryCategoryTabs();showDailyShayari();});
+ buildCategoryTabs('#dailyGhazalTabs',Object.keys(ghazalCategories),selectedGhazalMood,mood=>{selectedGhazalMood=mood;renderPoetryCategoryTabs();showDailyShayari();});
 }
+$('#poetryBack').addEventListener('click',()=>{$('#poetryDetail').hidden=true;$('#poetryLibrary').hidden=false;});
 renderPoetryCategoryTabs();
 showDailyShayari();
 
