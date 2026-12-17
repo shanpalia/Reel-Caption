@@ -4,3 +4,50 @@
 @media(max-width:1150px){.main-area{padding:0 28px}.tool-grid{grid-template-columns:repeat(2,1fr)}.hero-copy{width:62%}.hero-art{width:38%}}
 @media(max-width:760px){.sidebar{transform:translateX(-100%);transition:.25s;box-shadow:var(--shadow)}.sidebar.open{transform:translateX(0)}.main-area{margin:0;padding:0 17px}.topbar{height:62px}.mobile-brand{display:block;border:0;background:transparent;font-size:19px;color:#4c6b5b}.breadcrumb{margin-right:auto;margin-left:11px}.offline-pill{font-size:0;padding:9px}.offline-pill i{margin:0}.page{padding-top:27px}.welcome-row{display:block}.welcome-row h1,.page-heading h1{font-size:31px}.date-chip{display:inline-block;margin-top:15px}.hero-card{min-height:300px}.hero-copy{width:100%;padding:25px 23px;align-self:flex-start}.hero-copy h2{font-size:29px}.hero-art{width:42%;height:145px;top:auto;bottom:0;opacity:.75}.phone-card{transform:scale(.75) rotate(7deg)}.art-orbit{width:145px;height:145px}.orbit-two{width:185px;height:185px}.floating-note{display:none}.section-heading{align-items:flex-start}.section-heading h2{font-size:17px}.tool-grid{gap:9px}.tool-card{padding:12px 9px;gap:8px}.tool-icon{width:33px;height:33px;flex-basis:33px}.tool-card strong{font-size:10px}.tool-card small{font-size:8px;white-space:normal}.tool-card>b{display:none}.bottom-grid{grid-template-columns:1fr}.workspace-grid{grid-template-columns:1fr}.panel{padding:16px}.field-row{gap:9px}.top-actions{gap:7px}footer{gap:8px;flex-wrap:wrap}.quote-panel{min-height:140px}}
 @media(max-width:390px){.tool-grid{grid-template-columns:1fr}.tool-card small{white-space:nowrap}.hero-art{opacity:.35}.welcome-row h1{font-size:28px}}
+
+/* PaliaAPK HUB brand identity — violet / cyan, clean white canvas */
+:root{--text:#20243a;--green:#7654e8;--green-dark:#6040cf;--mint:#eeeaff;--soft:#f5f3ff}
+.brand-mark{background:linear-gradient(145deg,#7654e8,#19b8c8);color:#fff;border-radius:13px;box-shadow:0 7px 18px #7654e82b}
+.brand-mark span{color:#bffaff}
+.brand-copy strong{font-size:15px;letter-spacing:-.55px;color:#20243a}
+.brand-copy strong b{color:#7654e8}
+.brand-copy small{font-size:8px;letter-spacing:1.35px;color:#19a6b8;margin-top:5px}
+.nav-item:hover,.nav-item.active{background:#f0edff;color:#6545d5}
+.nav-item.active span,.nav-item span{color:#7654e8}
+.mini-pro{background:linear-gradient(135deg,#f2efff,#eafaff);border-color:#e6e0ff}
+.mini-pro .sparkle{color:#7654e8}
+.avatar{background:#eeeaff;color:#6545d5}
+.offline-pill{background:#eafaff;color:#168c9b}
+.offline-pill i{background:#19b8c8}
+.welcome-row h1 span,.page-heading h1 span{color:#7654e8}
+.date-chip span,.hero-tag{color:#7654e8}
+.hero-card{background:linear-gradient(110deg,#f0edff 0%,#f4f5ff 52%,#e5faff 100%)}
+.hero-copy h2 em{color:#7654e8}
+.primary-button{background:linear-gradient(100deg,#7654e8,#19a9bd);box-shadow:0 6px 16px #7654e82b}
+.primary-button:hover{background:linear-gradient(100deg,#6542d8,#128eaa)}
+.art-orbit{border-color:#d8d0ff}.orbit-two{border-color:#c8eaf1}
+.phone-image{background:linear-gradient(145deg,#7861d8,#202d50)}
+.phone-bottom{color:#7654e8}
+.floating-note{color:#5841b0}
+.mint{background:#eeeaff;color:#7654e8}
+.lilac{background:#e7faff;color:#148da4}
+.peach{background:#fff1e9;color:#cd8755}
+.blue{background:#eaf1ff;color:#5577bc}
+.quote-panel{background:linear-gradient(135deg,#20243a,#40306e)}
+.quote-panel>span{color:#c9c0ff}.quote-panel small{color:#b8d9e8}
+.mood-list button{color:#7654e8}
+.mood-list button:hover{background:#f1efff}
+.form-panel textarea:focus,.form-panel select:focus{border-color:#a697f4;box-shadow:0 0 0 3px #f0edff}
+.mode-switch button.selected{color:#7654e8}
+.empty-icon{background:#f0edff;color:#7654e8}
+.result-actions button,.text-button{color:#6545d5}
+.result-actions button:hover,.text-button:hover{background:#f0edff}
+.hashtags-output span{background:#f0edff;color:#6545d5}
+.saved-item button{color:#7654e8}
+.footer-brand{font-weight:800;letter-spacing:1px;color:#4b3b91}.footer-brand i{font-style:normal;color:#19a6b8}
+body.dark .brand-copy strong{color:#edf0ff}
+body.dark .brand-copy strong b{color:#b6a6ff}
+body.dark .brand-mark{color:white}
+body.dark .nav-item:hover,body.dark .nav-item.active{background:#30264f;color:#d7ccff}
+body.dark .mini-pro{background:#28233d;border-color:#3d355c}
+@media(max-width:760px){.brand-copy small{letter-spacing:1px}}
