@@ -82,3 +82,13 @@ body.dark .brand-copy>strong{color:#edf0ff}
 .poetry-section .mood-tabs{margin:14px 0}
 .daily-poem .poem-open{font-size:13px;padding:8px 2px}
 .daily-poem p{font-size:14px;line-height:2.05;white-space:pre-wrap}
+
+.poetry-list-card{display:flex;width:100%;flex-direction:column;align-items:flex-start;text-align:left;gap:8px;cursor:pointer;color:var(--text);transition:border-color .15s,transform .15s}
+.poetry-list-card:hover{border-color:#8b70e8;transform:translateY(-1px)}
+.poetry-list-card strong{font-size:14px;color:var(--text)}
+.poetry-list-card span{font-size:13px;line-height:1.6;color:var(--muted);font-weight:400}
+.poetry-list-card small{font-size:11px;color:var(--muted)}
+.poetry-detail{max-width:900px;margin:0 auto;padding:28px}
+.poetry-detail h2{margin:20px 0;font-size:25px}
+.poetry-detail #poetryDetailContent{white-space:pre-wrap;text-align:center;font-size:17px;line-height:2.2;padding:30px 12px;color:var(--text)}
+.poetry-detail .eyebrow{margin-top:24px}
