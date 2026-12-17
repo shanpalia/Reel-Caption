@@ -1,11 +1,11 @@
 {
   "name": "Reel Caption Studio",
   "short_name": "Reel Studio",
-  "description": "Creator tools by PaliaAPK HUB",
+  "description": "A PaliaAPK HUB creator studio for captions, shayari and hashtags.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f7faf8",
-  "theme_color": "#f7faf8",
+  "background_color": "#f7f8fc",
+  "theme_color": "#f7f8fc",
   "icons": [
     { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
   ]
