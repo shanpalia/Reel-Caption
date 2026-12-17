@@ -111,12 +111,14 @@ const shayariSets = {
   ]
 };
 function generateShayari() {
-  const topic = $('#shayariTopic').value.trim(); if (!topic) return toast('Please share the feeling or moment');
+  const topic = $('#shayariTopic').value.trim();
   const mood = $('#shayariMood').value, lang = $('#shayariLang').value;
-  let rows = shayariSets[mood] || shayariSets.Love;
+  let rows = [...(shayariSets[mood] || shayariSets.Love)];
+  // Pick a different selection/order each time; a topic is optional.
+  rows = rows.map((value) => ({ value, sort: Math.random() })).sort((a,b) => a.sort-b.sort).map(x => x.value).slice(0,3);
   let items = rows.map((pair, i) => {
     const intro = lang === 'English' ? ['Some feelings bloom beyond words,','Even silence keeps a memory,','The heart remembers in its own time,'][i] : '';
-    return (intro ? intro + '\n' : '') + pair.join('\n') + (i === 0 ? '\n\n' + topic : '');
+    return (intro ? intro + '\n' : '') + pair.join('\n') + (i === 0 && topic ? '\n\n' + topic : '');
   });
   if (lang === 'Hinglish') items = items.map(t => t + '\n— dil se');
   if (lang === 'Urdu') items = items.map(t => 'ہر احساس کی اپنی زبان ہوتی ہے۔\n' + t);
