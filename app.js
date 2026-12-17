@@ -131,31 +131,6 @@ const shayariSets = {
  ['धीरे सही मगर आगे बढ़ते रहना,','अपने सपनों से हर रोज़ मिलते रहना।']
  ]
 };
-function generateShayari() {
- const topic=$('#shayariTopic').value.trim(), mood=$('#shayariMood').value, lang=$('#shayariLang').value, format=$('#shayariFormat').value;
- const rows=[...(shayariSets[mood]||shayariSets.Love)].map(value=>({value,sort:Math.random()})).sort((a,b)=>a.sort-b.sort).map(x=>x.value);
- if(format==='Ghazal'){
-   let ghazal=rows.slice(0,6).map(pair=>pair.join('\n')).join('\n\n');
-   if(topic) ghazal='मौज़ू: '+topic+'\n\n'+ghazal;
-   if(lang==='Urdu') ghazal='غزل\n\n'+ghazal;
-   if(lang==='English') ghazal='A Ghazal\n\n'+ghazal;
-   if(lang==='Hinglish') ghazal+='\n\n— dil se';
-   renderCards($('#shayariResults'),[ghazal],'shayari'); return;
- }
- const items=rows.slice(0,6).map((pair,i)=>{
-   let value=pair.join('\n');
-   if(i===0&&topic) value+='\n\n'+topic;
-   if(lang==='Urdu') value='ہر احساس کی اپنی زبان ہوتی ہے۔\n'+value;
-   if(lang==='English') value='Some feelings deserve poetry.\n'+value;
-   if(lang==='Hinglish') value+='\n— dil se';
-   return value;
- });
- renderCards($('#shayariResults'),items,'shayari');
-}
-$('#generateShayari').addEventListener('click', generateShayari);
-
-
-
 const ghazalCategories = {
  'Love':'Love','Sad':'Sad','Dard':'Sad','Judai':'Sad','Ishq':'Love','Zindagi':'Life','Bewafa':'Sad'
 };
