@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7fbf9">
+  <meta name="description" content="Reel Caption Studio — captions, hashtags, shayari and creator tools by PaliaAPK HUB.">
+  <title>Reel Caption Studio — PaliaAPK HUB</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Reel Caption Studio home">
+        <span class="brand-mark">R<span>✦</span></span>
+        <span><strong>Reel Caption</strong><small>STUDIO</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="home"><span>⌂</span> Overview</button>
+        <button class="nav-item" data-view="caption"><span>✎</span> Caption Studio</button>
+        <button class="nav-item" data-view="shayari"><span>❝</span> Shayari Studio</button>
+        <button class="nav-item" data-view="hashtags"><span>#</span> Hashtag Studio</button>
+        <button class="nav-item" data-view="description"><span>▤</span> Description Maker</button>
+        <button class="nav-item" data-view="saved"><span>♡</span> My Collection</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="mini-pro"><span class="sparkle">✦</span><strong>Creator mode</strong><p>Your ideas, ready to post.</p></div>
+        <div class="creator"><div class="avatar">S</div><div><strong>ShanPalia</strong><small>Creator account</small></div><span class="dots">···</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-brand" id="menuToggle" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="crumb">Overview</strong></div>
+        <div class="top-actions"><span class="offline-pill"><i></i> Offline tools ready</span><button class="icon-button" id="themeToggle" aria-label="Toggle theme">☼</button></div>
+      </header>
+
+      <section class="page active" id="view-home">
+        <div class="welcome-row">
+          <div><div class="eyebrow">YOUR CREATOR WORKSPACE</div><h1>Make every reel <span>say more.</span></h1><p class="lead">Create scroll-stopping captions, original shayari and hashtag sets — all in one studio.</p></div>
+          <div class="date-chip"><span>✦</span> Create something meaningful</div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-copy"><span class="hero-tag">✦ CREATOR'S TOOLKIT</span><h2>Your next post<br>starts <em>right here.</em></h2><p>Choose a tool, set your mood and turn a simple thought into content worth sharing.</p><button class="primary-button" data-go="caption">Create a caption <span>↗</span></button></div>
+          <div class="hero-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="phone-card"><div class="phone-top"></div><div class="phone-image"><span>YOUR<br>STORY</span><b>✦</b></div><div class="phone-lines"><i></i><i></i><i></i></div><div class="phone-bottom"><span>♡</span><span>▢</span><span>➤</span></div></div><div class="floating-note note-one">✦ Fresh ideas</div><div class="floating-note note-two"># CreateYourWay</div></div>
+        </div>
+        <div class="section-heading"><div><div class="eyebrow">TOOLS FOR EVERY POST</div><h2>What are we creating today?</h2></div><span class="muted">Pick a creative tool</span></div>
+        <div class="tool-grid">
+          <button class="tool-card" data-go="caption"><span class="tool-icon mint">✎</span><span><strong>Caption Studio</strong><small>Words that match your vibe</small></span><b>↗</b></button>
+          <button class="tool-card" data-go="shayari"><span class="tool-icon lilac">❝</span><span><strong>Shayari Studio</strong><small>Express it with poetry</small></span><b>↗</b></button>
+          <button class="tool-card" data-go="hashtags"><span class="tool-icon peach">#</span><span><strong>Hashtag Studio</strong><small>Build relevant tag sets</small></span><b>↗</b></button>
+          <button class="tool-card" data-go="description"><span class="tool-icon blue">▤</span><span><strong>Description Maker</strong><small>Write your post description</small></span><b>↗</b></button>
+        </div>
+        <div class="bottom-grid"><div class="panel"><div class="panel-heading"><div><div class="eyebrow">QUICK START</div><h3>Pick a mood</h3></div><span class="muted">Tap to begin</span></div><div class="mood-list"><button data-mood="Attitude">⚡ <span>Attitude</span></button><button data-mood="Romantic">♡ <span>Romantic</span></button><button data-mood="Emotional">☾ <span>Emotional</span></button><button data-mood="Motivation">✦ <span>Motivation</span></button></div></div><div class="quote-panel"><span>✦ A LITTLE CREATOR REMINDER</span><p>“Your story doesn't need to be loud. It just needs to be yours.”</p><small>REEL CAPTION STUDIO</small></div></div>
+      </section>
+
+      <section class="page" id="view-caption">
+        <div class="page-heading"><div class="eyebrow">WRITE YOUR NEXT HOOK</div><h1>Caption <span>Studio</span></h1><p>Describe your reel and create a caption that sounds like you.</p></div>
+        <div class="workspace-grid"><div class="panel form-panel"><label for="captionTopic">What is your reel about?</label><textarea id="captionTopic" rows="4" placeholder="Example: A slow-motion hero entry in the rain..."></textarea><div class="field-row"><div><label for="captionMood">Choose a mood</label><select id="captionMood"><option>Attitude</option><option>Romantic</option><option>Emotional</option><option>Motivation</option><option>Funny</option><option>Travel</option><option>Friendship</option></select></div><div><label for="captionLang">Language</label><select id="captionLang"><option>Hinglish</option><option>Hindi</option><option>English</option><option>Urdu</option></select></div></div><label>Generation mode</label><div class="mode-switch"><button class="selected" data-mode="offline">Offline</button><button data-mode="online">Online AI</button></div><div class="online-note" id="onlineNote">Online AI connection will be enabled after configuring your secure backend. Offline creator engine is ready now.</div><button class="primary-button full" id="generateCaption">✦ Generate captions</button></div><div class="panel output-panel"><div class="panel-heading"><div><div class="eyebrow">YOUR CREATIVE RESULTS</div><h3>Caption ideas</h3></div><span class="result-count" id="captionCount">0 ideas</span></div><div id="captionResults" class="results-empty"><div class="empty-icon">✎</div><strong>Your ideas will appear here</strong><p>Add a topic and generate your first caption.</p></div></div></div>
+      </section>
+
+      <section class="page" id="view-shayari">
+        <div class="page-heading"><div class="eyebrow">WORDS WITH FEELING</div><h1>Shayari <span>Studio</span></h1><p>Create expressive poetry for the moments that matter.</p></div>
+        <div class="workspace-grid"><div class="panel form-panel"><label for="shayariTopic">What feeling should the shayari express?</label><textarea id="shayariTopic" rows="4" placeholder="Example: Missing someone without saying it..."></textarea><div class="field-row"><div><label for="shayariMood">Theme</label><select id="shayariMood"><option>Love</option><option>Sad</option><option>Attitude</option><option>Life</option><option>Friendship</option><option>Motivation</option></select></div><div><label for="shayariLang">Language</label><select id="shayariLang"><option>Hindi</option><option>Hinglish</option><option>Urdu</option><option>English</option></select></div></div><button class="primary-button full" id="generateShayari">✦ Create original shayari</button></div><div class="panel output-panel"><div class="panel-heading"><div><div class="eyebrow">MADE FOR YOUR MOMENT</div><h3>Your shayari</h3></div></div><div id="shayariResults" class="results-empty"><div class="empty-icon">❝</div><strong>Your words are waiting</strong><p>Choose a feeling to begin.</p></div></div></div>
+      </section>
+
+      <section class="page" id="view-hashtags">
+        <div class="page-heading"><div class="eyebrow">HELP THE RIGHT PEOPLE FIND YOU</div><h1>Hashtag <span>Studio</span></h1><p>Build focused hashtag sets around your content.</p></div>
+        <div class="workspace-grid"><div class="panel form-panel"><label for="hashtagTopic">Describe your post</label><textarea id="hashtagTopic" rows="4" placeholder="Example: cinematic attitude reel, bike ride, photography..."></textarea><div class="field-row"><div><label for="hashtagPlatform">Platform</label><select id="hashtagPlatform"><option>Instagram</option><option>Facebook</option><option>YouTube Shorts</option></select></div><div><label for="hashtagCountSelect">Number of hashtags</label><select id="hashtagCountSelect"><option>10</option><option selected>15</option><option>20</option><option>25</option></select></div></div><button class="primary-button full" id="generateHashtags"># Generate hashtag set</button></div><div class="panel output-panel"><div class="panel-heading"><div><div class="eyebrow">RELEVANT TAG IDEAS</div><h3>Your hashtags</h3></div></div><div id="hashtagResults" class="results-empty"><div class="empty-icon">#</div><strong>Your hashtag set appears here</strong><p>Tell us what your post is about.</p></div></div></div></div>
+      </section>
+
+      <section class="page" id="view-description">
+        <div class="page-heading"><div class="eyebrow">SET THE SCENE</div><h1>Description <span>Maker</span></h1><p>Give your reel a thoughtful description and a clear call to action.</p></div>
+        <div class="workspace-grid"><div class="panel form-panel"><label for="descriptionTopic">What's happening in your reel?</label><textarea id="descriptionTopic" rows="5" placeholder="Describe the scene, message or story..."></textarea><div class="field-row"><div><label for="descriptionTone">Tone</label><select id="descriptionTone"><option>Engaging</option><option>Emotional</option><option>Professional</option><option>Funny</option><option>Inspirational</option></select></div><div><label for="descriptionLang">Language</label><select id="descriptionLang"><option>Hinglish</option><option>Hindi</option><option>English</option></select></div></div><button class="primary-button full" id="generateDescription">✦ Generate description</button></div><div class="panel output-panel"><div class="panel-heading"><div><div class="eyebrow">READY TO REFINE</div><h3>Your description</h3></div></div><div id="descriptionResults" class="results-empty"><div class="empty-icon">▤</div><strong>Your description will appear here</strong><p>Add a few details about your reel.</p></div></div></div>
+      </section>
+
+      <section class="page" id="view-saved">
+        <div class="page-heading"><div class="eyebrow">YOUR PERSONAL IDEA LIBRARY</div><h1>My <span>Collection</span></h1><p>All your saved creative work, in one place.</p></div>
+        <div class="panel"><div class="panel-heading"><h3>Saved creations</h3><button class="text-button" id="clearSaved">Clear collection</button></div><div id="savedResults" class="results-empty"><div class="empty-icon">♡</div><strong>Nothing saved yet</strong><p>Save a caption or shayari and it will appear here.</p></div></div>
+      </section>
+      <footer><span>Reel Caption Studio</span><span>By PaliaAPK HUB · Developer by ShanPalia</span></footer>
+    </main>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
