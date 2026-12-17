@@ -9,7 +9,7 @@ let moodFromHome = '';
 function navigate(view) {
   $$('.page').forEach(p => p.classList.toggle('active', p.id === 'view-' + view));
   $$('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.view === view));
-  $('#crumb').textContent = ({home:'Overview',caption:'Caption Studio',shayari:'Shayari Studio',hashtags:'Hashtag Studio',description:'Description Maker',saved:'My Collection'})[view] || 'Overview';
+  $('#crumb').textContent = ({home:'Overview',caption:'Caption Studio',shayari:'Shayari Studio',ghazal:'Ghazal Studio',hashtags:'Hashtag Studio',description:'Description Maker',saved:'My Collection'})[view] || 'Overview';
   $('.sidebar').classList.remove('open');
   if (view === 'saved') renderSaved();
   window.scrollTo({top:0,behavior:'smooth'});
@@ -156,11 +156,12 @@ function buildCategoryTabs(rootId,categories,selected,onSelect) {
  });
 }
 function openPoetryDetail(title,content,kind) {
- $('#poetryLibrary').hidden=true; $('#poetryDetail').hidden=false;
- $('#poetryDetailTitle').textContent=title;
- $('#poetryDetailType').textContent=kind==='Ghazal'?'COMPLETE GHAZAL':'COMPLETE SHAYARI';
- $('#poetryDetailContent').textContent=content;
- $('#poetryDetailCopy').onclick=()=>copyText(content);
+ const suffix=kind==='Ghazal'?'Ghazal':'';
+ $('#poetryLibrary'+suffix).hidden=true; $('#poetryDetail'+suffix).hidden=false;
+ $('#poetryDetailTitle'+suffix).textContent=title;
+ $('#poetryDetailType'+suffix).textContent=kind==='Ghazal'?'COMPLETE GHAZAL':'COMPLETE SHAYARI';
+ $('#poetryDetailContent'+suffix).textContent=content;
+ $('#poetryDetailCopy'+suffix).onclick=()=>copyText(content);
  window.scrollTo({top:0,behavior:'smooth'});
 }
 function renderPoetryList(rootId,entries,kind,mood) {
@@ -178,26 +179,19 @@ function renderPoetryList(rootId,entries,kind,mood) {
 function showDailyShayari() {
  const today=new Date();
  $('#dailyShayariDate').textContent='आज की तारीख: '+today.toLocaleDateString('hi-IN',{day:'numeric',month:'long',year:'numeric'});
- const shayariPanel=$('#shayariTabPanel'), ghazalPanel=$('#ghazalTabPanel');
- shayariPanel.hidden=activePoetryType!=='Shayari';
- ghazalPanel.hidden=activePoetryType!=='Ghazal';
- $('#poetryTypeTabs .poetry-type-tab').forEach(button=>button.classList.toggle('active',button.dataset.poetryType===activePoetryType));
- if(activePoetryType==='Shayari'){
-  const source=shayariSets[selectedShayariMood]||shayariSets.Love;
-  renderPoetryList('#dailyShayariResults',source.map(pair=>fullFourLine(pair,selectedShayariMood)),'Shayari',selectedShayariMood);
- } else {
-  const mood=ghazalCategories[selectedGhazalMood]||'Love';
-  const source=shayariSets[mood]||shayariSets.Love;
-  const entries=source.map(pair=>fullFourLine(pair,mood)+'\n\n'+fullFourLine(pair,mood));
-  renderPoetryList('#dailyGhazalResults',entries,'Ghazal',selectedGhazalMood);
- }
+ const shayariSource=shayariSets[selectedShayariMood]||shayariSets.Love;
+ renderPoetryList('#dailyShayariResults',shayariSource.map(pair=>fullFourLine(pair,selectedShayariMood)),'Shayari',selectedShayariMood);
+ const ghazalMood=ghazalCategories[selectedGhazalMood]||'Love';
+ const ghazalSource=shayariSets[ghazalMood]||shayariSets.Love;
+ const ghazalEntries=ghazalSource.map(pair=>fullFourLine(pair,ghazalMood)+'\n\n'+fullFourLine(pair,ghazalMood));
+ renderPoetryList('#dailyGhazalResults',ghazalEntries,'Ghazal',selectedGhazalMood);
 }
 function renderPoetryCategoryTabs() {
  buildCategoryTabs('#dailyShayariTabs',Object.keys(shayariSets),selectedShayariMood,mood=>{selectedShayariMood=mood;renderPoetryCategoryTabs();showDailyShayari();});
  buildCategoryTabs('#dailyGhazalTabs',Object.keys(ghazalCategories),selectedGhazalMood,mood=>{selectedGhazalMood=mood;renderPoetryCategoryTabs();showDailyShayari();});
 }
 $('#poetryBack').addEventListener('click',()=>{$('#poetryDetail').hidden=true;$('#poetryLibrary').hidden=false;showDailyShayari();});
-$('#poetryTypeTabs .poetry-type-tab').forEach(button=>button.addEventListener('click',()=>{activePoetryType=button.dataset.poetryType;showDailyShayari();}));
+$('#poetryBackGhazal').addEventListener('click',()=>{$('#poetryDetailGhazal').hidden=true;$('#poetryLibraryGhazal').hidden=false;showDailyShayari();});
 renderPoetryCategoryTabs();
 showDailyShayari();
 
