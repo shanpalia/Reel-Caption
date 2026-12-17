@@ -135,6 +135,41 @@ const ghazalCategories = {
  'Love':'Love','Sad':'Sad','Dard':'Sad','Judai':'Sad','Ishq':'Love','Zindagi':'Life','Bewafa':'Sad'
 };
 
+const ghazalLongTexts = {
+ Love: \`मैंने तुझे चाहा तो कोई हिसाब नहीं रखा,
+तेरे बाद किसी और को ख़ास नहीं रखा।
+
+कुछ बातें थीं जो लफ़्ज़ों तक आ न सकीं,
+कुछ ख़्वाब थे जो आँखों से जा न सके।
+तू दूर हुआ तो ये एहसास हुआ मुझे,
+कुछ लोग दिल से चाहकर भी भुलाए न जा सके।
+
+मैंने हर शाम से तेरा पता पूछा है,
+हर ख़ामोश रात में तेरा ज़िक्र छेड़ा है।
+तूने शायद कभी महसूस भी नहीं किया,
+किसी ने तुझे अपनी दुआओं में कितना रखा है।
+
+न कोई शिकवा है, न कोई इल्ज़ाम तुझ पर,
+बस एक अधूरी-सी बात रह गई है दिल पर।
+तू अपनी दुनिया में हँसता रहे हमेशा,
+मेरी दुआ का असर रहे तेरे हर सफ़र पर।
+
+कभी लौटकर आए तो सवाल नहीं करूँगा,
+बीते हुए लम्हों का हिसाब नहीं करूँगा।
+बस कुछ देर बैठकर तुझे देखूँगा,
+फिर शायद अपनी ख़ामोशी से ही बात करूँगा।
+
+मोहब्बत का मतलब पा लेना ही नहीं होता,
+हर चाहत का मुकम्मल हो जाना ज़रूरी नहीं होता।
+कुछ रिश्ते दूरियों में भी ज़िंदा रहते हैं,
+हर अपना हमेशा पास हो, ये ज़रूरी नहीं होता।
+
+तू याद रहे तो कोई शिकायत नहीं,
+तेरी ख़ुशी से बढ़कर मेरी चाहत नहीं।
+मैंने तुझे दिल में जगह दी थी, सौदा नहीं किया,
+इसलिए तेरे जाने पर भी मोहब्बत कम नहीं हुई।\`
+};
+
 const ghazalSherSets = {
  Love:[
  ['तेरी हँसी से सुबह का उजाला निकल पड़ा,','वीरान दिल में जीने का रास्ता निकल पड़ा।'],
@@ -234,7 +269,15 @@ function openPoetryDetail(title,content,kind) {
  $('#poetryLibrary'+suffix).hidden=true; $('#poetryDetail'+suffix).hidden=false;
  $('#poetryDetailTitle'+suffix).textContent=title;
  $('#poetryDetailType'+suffix).textContent=kind==='Ghazal'?'COMPLETE GHAZAL':'COMPLETE SHAYARI';
- $('#poetryDetailContent'+suffix).textContent=content;
+ const output=$('#poetryDetailContent'+suffix);
+ output.replaceChildren();
+ const stanzas=content.split(/\n\s*\n/);
+ stanzas.forEach((stanza,index)=>{
+  const block=document.createElement('div');
+  block.className='poetry-stanza'+(index===stanzas.length-1?' poetry-stanza-final':'');
+  block.textContent=stanza;
+  output.appendChild(block);
+ });
  $('#poetryDetailCopy'+suffix).onclick=()=>copyText(content);
  window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -255,7 +298,7 @@ function showDailyShayari() {
  $('#dailyShayariDate').textContent='आज की तारीख: '+today.toLocaleDateString('hi-IN',{day:'numeric',month:'long',year:'numeric'});
  const shayariSource=shayariSets[selectedShayariMood]||shayariSets.Love;
  renderPoetryList('#dailyShayariResults',shayariSource.map(pair=>fullFourLine(pair,selectedShayariMood)),'Shayari',selectedShayariMood);
- const ghazalEntries=[(ghazalSherSets[selectedGhazalMood]||ghazalSherSets.Love).map(sher=>sher.join('\n')).join('\n\n')];
+ const ghazalEntries=[ghazalLongTexts[selectedGhazalMood]||((ghazalSherSets[selectedGhazalMood]||ghazalSherSets.Love).map(sher=>sher.join('\n')).join('\n\n'))];
  renderPoetryList('#dailyGhazalResults',ghazalEntries,'Ghazal',selectedGhazalMood);
 }
 function renderPoetryCategoryTabs() {
