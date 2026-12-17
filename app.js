@@ -154,6 +154,19 @@ function generateShayari() {
 }
 $('#generateShayari').addEventListener('click', generateShayari);
 
+function showDailyShayari() {
+ const today = new Date();
+ const dateLabel = today.toLocaleDateString('hi-IN',{day:'numeric',month:'long',year:'numeric'});
+ const daySeed = Number(today.toISOString().slice(0,10).replace(/-/g,''));
+ const allPairs = Object.values(shayariSets).flat();
+ const shuffled = [...allPairs].map((pair,i)=>({pair,rank:Math.abs(Math.sin(daySeed*(i+1))*100000)})).sort((a,b)=>a.rank-b.rank);
+ const daily = shuffled.slice(0,20).map(x=>x.pair.join('\n'));
+ $('#dailyShayariDate').textContent = 'आज की तारीख: ' + dateLabel;
+ renderCards($('#dailyShayariResults'), daily, 'shayari');
+}
+showDailyShayari();
+
+
 function makeHashtags() {
   const topic = $('#hashtagTopic').value.trim(); if (!topic) return toast('Describe your post to get hashtags');
   const words = topic.toLowerCase().match(/[a-z0-9]+/g) || [];
