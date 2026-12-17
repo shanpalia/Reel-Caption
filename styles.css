@@ -101,3 +101,9 @@ body.dark .brand-copy>strong{color:#edf0ff}
 .poetry-stanza{white-space:pre-wrap;margin:0 0 24px}
 .poetry-stanza:last-child{margin-bottom:0}
 .poetry-stanza-final{font-weight:800;color:var(--text)}
+
+/* Numbered pagination for Shayari and Ghazal libraries */
+.poetry-pagination{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:7px;margin:22px 0 8px;padding:12px 0}
+.poetry-pagination .page-number{min-width:38px;height:38px;padding:0 11px;border:1px solid var(--line);border-radius:9px;background:var(--panel,#fff);color:var(--text);font-size:12px;font-weight:700;cursor:pointer}
+.poetry-pagination .page-number.active{background:#7654e8;border-color:#7654e8;color:#fff}
+.poetry-pagination .page-number:disabled{opacity:.4;cursor:not-allowed}
