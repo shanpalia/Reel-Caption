@@ -298,8 +298,14 @@ function showDailyShayari() {
  $('#dailyShayariDate').textContent='आज की तारीख: '+today.toLocaleDateString('hi-IN',{day:'numeric',month:'long',year:'numeric'});
  const shayariSource=shayariSets[selectedShayariMood]||shayariSets.Love;
  renderPoetryList('#dailyShayariResults',shayariSource.map(pair=>fullFourLine(pair,selectedShayariMood)),'Shayari',selectedShayariMood);
- const ghazalEntries=[ghazalLongTexts[selectedGhazalMood]||((ghazalSherSets[selectedGhazalMood]||ghazalSherSets.Love).map(sher=>sher.join('\n')).join('\n\n'))];
- renderPoetryList('#dailyGhazalResults',ghazalEntries,'Ghazal',selectedGhazalMood);
+ const ghazalSource=ghazalSherSets[selectedGhazalMood]||ghazalSherSets.Love;
+ const ghazalMixes=[
+  [0,1,2,3,4,5],[1,2,3,4,5,6],[2,3,4,5,6,7],[3,4,5,6,7,0],[4,5,6,7,0,1],
+  [5,6,7,0,1,2],[6,7,0,1,2,3],[7,0,1,2,3,4],[0,2,4,6,1,3],[1,3,5,7,2,4]
+ ];
+ const ghazalEntries=ghazalMixes.map(indices=>indices.map(index=>ghazalSource[index].join('\n')).join('\n\n'));
+ if(ghazalLongTexts[selectedGhazalMood]) ghazalEntries.unshift(ghazalLongTexts[selectedGhazalMood]);
+ renderPoetryList('#dailyGhazalResults',ghazalEntries.slice(0,10),'Ghazal',selectedGhazalMood);
 }
 function renderPoetryCategoryTabs() {
  buildCategoryTabs('#dailyShayariTabs',Object.keys(shayariSets),selectedShayariMood,mood=>{selectedShayariMood=mood;renderPoetryCategoryTabs();showDailyShayari();});
